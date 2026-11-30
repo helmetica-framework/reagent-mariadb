@@ -1,3 +1,15 @@
 = Release notes
 
-TODO: notable changes per version.
+== 0.0.4
+
+* Nightly physical backups by mariadb-operator, into a bucket ampulla provisions. See xref:how-tos/restore.adoc[Restore a backup].
+* Alerts by email, sent to `alerting.serviceOperator.emailAddresses`.
+* The credentials Secret is named after the claim, or `credentials.prefix`, plus a hash. `credentials.targetSecret` is gone.
+
+== 0.0.2
+
+* Uses the renamed framework resources: `ClaimDefinition`, `ClaimRevision` and `NetworkConfig`. Needs a framework with these names.
+
+== 0.0.1
+
+* First release.

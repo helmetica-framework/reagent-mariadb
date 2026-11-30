@@ -1,3 +1,15 @@
 = Expose outside the cluster
 
-TODO: how to make the service reachable from outside the cluster, and who may connect.
+MariaDB cannot be exposed outside the cluster yet: this reagent has no `network.expose`.
+
+Inside the cluster, only the claim's own namespace may connect.
+Allow more with `network.allowedNamespaces`, or the whole cluster with `network.allowAllNamespaces`:
+
+[source,yaml]
+----
+spec:
+  values:
+    network:
+      allowedNamespaces:
+        - reporting
+----
