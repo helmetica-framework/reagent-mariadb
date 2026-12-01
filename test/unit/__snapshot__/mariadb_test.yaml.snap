@@ -7,35 +7,21 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
-        agent:
-          basicAuth:
-            enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
-        config:
-          reuseStorageVolume: true
         enabled: false
-        providerOptions:
-          cert.log_conflicts: "yes"
-          gcs.fc_single_primary: "yes"
-        recovery:
-          clusterBootstrapTimeout: 30m
-          podSyncTimeout: 30m
       image: mariadb:11.8.8
       metrics:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -57,7 +43,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -70,7 +56,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       mode: BucketOnly
@@ -82,7 +68,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -101,7 +87,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       policyName: instance
@@ -140,7 +126,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -175,7 +161,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -242,7 +228,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
@@ -269,35 +255,21 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
-        agent:
-          basicAuth:
-            enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
-        config:
-          reuseStorageVolume: true
         enabled: false
-        providerOptions:
-          cert.log_conflicts: "yes"
-          gcs.fc_single_primary: "yes"
-        recovery:
-          clusterBootstrapTimeout: 30m
-          podSyncTimeout: 30m
       image: mariadb:11.8.8
       metrics:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -319,7 +291,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -332,7 +304,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       mode: BucketOnly
@@ -344,7 +316,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: email-alerting
     spec:
       receivers:
@@ -386,7 +358,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -405,7 +377,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       policyName: instance
@@ -444,7 +416,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -479,7 +451,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -539,7 +511,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
@@ -566,19 +538,13 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
         agent:
           basicAuth:
             enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
         config:
           reuseStorageVolume: true
         enabled: true
@@ -593,8 +559,11 @@ renders in ha:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 3
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -616,7 +585,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -629,7 +598,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       mode: BucketOnly
@@ -641,7 +610,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: email-alerting
     spec:
       receivers:
@@ -681,7 +650,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -700,7 +669,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       policyName: instance
@@ -739,7 +708,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -774,7 +743,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -834,7 +803,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
@@ -861,35 +830,21 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
-        agent:
-          basicAuth:
-            enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
-        config:
-          reuseStorageVolume: true
         enabled: false
-        providerOptions:
-          cert.log_conflicts: "yes"
-          gcs.fc_single_primary: "yes"
-        recovery:
-          clusterBootstrapTimeout: 30m
-          podSyncTimeout: 30m
       image: mariadb:11.8.8
       metrics:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -911,7 +866,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -924,7 +879,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       mode: BucketOnly
@@ -936,7 +891,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: email-alerting
     spec:
       receivers:
@@ -976,7 +931,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -995,7 +950,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       policyName: instance
@@ -1034,7 +989,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -1069,7 +1024,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1129,7 +1084,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
@@ -1156,35 +1111,21 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
-        agent:
-          basicAuth:
-            enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
-        config:
-          reuseStorageVolume: true
         enabled: false
-        providerOptions:
-          cert.log_conflicts: "yes"
-          gcs.fc_single_primary: "yes"
-        recovery:
-          clusterBootstrapTimeout: 30m
-          podSyncTimeout: 30m
       image: mariadb:11.8.8
       metrics:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -1206,7 +1147,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -1219,7 +1160,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       mode: BucketOnly
@@ -1231,7 +1172,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: email-alerting
     spec:
       receivers:
@@ -1271,7 +1212,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -1290,7 +1231,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance
     spec:
       policyName: instance
@@ -1329,7 +1270,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -1364,7 +1305,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1424,7 +1365,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
@@ -1451,35 +1392,21 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: vshnmariadb
-        helm.sh/chart: vshnmariadb-0.0.16
+        helm.sh/chart: vshnmariadb-1.0.0
       name: mariadb
     spec:
       galera:
-        agent:
-          basicAuth:
-            enabled: true
-            passwordSecretKeyRef:
-              generate: true
-              key: password
-              name: galera-basic-auth
-          kubernetesAuth:
-            enabled: false
-        config:
-          reuseStorageVolume: true
         enabled: false
-        providerOptions:
-          cert.log_conflicts: "yes"
-          gcs.fc_single_primary: "yes"
-        recovery:
-          clusterBootstrapTimeout: 30m
-          podSyncTimeout: 30m
       image: mariadb:11.8.8
       metrics:
         enabled: true
         exporter:
           image: docker.io/prom/mysqld-exporter:v0.18.0@sha256:2598c0571f383708e19016d119bb45c06128a9ebc962c9f49483278ac5a94c41
-      myCnf: ""
       replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
       rootPasswordSecretKeyRef:
         generate: true
         key: root
@@ -1501,7 +1428,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -1514,7 +1441,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: email-alerting
     spec:
       receivers:
@@ -1554,7 +1481,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: allow-monitoring
     spec:
       ingress:
@@ -1573,7 +1500,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: credentials
     spec:
       credentials:
@@ -1608,7 +1535,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1668,7 +1595,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.0.4
+        helm.sh/chart: mariadb-0.1.0
       name: restart
     spec:
       description: Restart the application
