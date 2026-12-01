@@ -82,8 +82,14 @@ service:
   # pod is Guaranteed.
   '#plan':
     type: string
-    enum: [standard-1, standard-2, standard-4, standard-8, standard-16]
-  plan: standard-1
+    enum: [dev, standard-1, standard-2, standard-4, standard-8, standard-24]
+    validation:
+      - rule: >-
+          {'dev': 0, 'standard-1': 1, 'standard-2': 2, 'standard-4': 3, 'standard-8': 4, 'standard-24': 5}[self]
+          >=
+          {'dev': 0, 'standard-1': 1, 'standard-2': 2, 'standard-4': 3, 'standard-8': 4, 'standard-24': 5}[oldSelf]
+        message: "Plan downgrads are not allowed"
+  plan: "dev"
 
   rootEmptyPassword: false
 
