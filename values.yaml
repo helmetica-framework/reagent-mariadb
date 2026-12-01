@@ -90,6 +90,9 @@ service:
   properties:
     '#size':
       type: string
+      validation:
+      - rule: "quantity(self).isGreaterThan(quantity(oldSelf))"
+        message: "Scaling down storage is not supported"
   storage:
     size: "1Gi"
 
