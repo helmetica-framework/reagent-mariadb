@@ -1,9 +1,9 @@
 dependencies:
 - name: vshnmariadb
   repository: oci://ghcr.io/vshn
-  version: 0.0.16
+  version: 1.0.0
 - name: azoth
   repository: oci://ghcr.io/helmetica-framework
   version: 0.0.7
-digest: sha256:e91656f0b9f11205466692b764522d84451ac656682b157d12170229b4c261ab
-generated: "2026-11-03T10:59:31.089772101+01:00"
+digest: sha256:ec965f60ca6c9649332b1a78c6ef837db5ef9a47b8e633b8c9d3b5552a03558e
+generated: "2026-12-01T15:02:34.098046029Z"
