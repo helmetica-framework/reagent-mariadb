@@ -5,6 +5,8 @@
 vshnmariadb:
   galera:
     enabled: false
-  plan: standard-1
+  plan: dev
   replicas: 1
   rootEmptyPassword: false
+  storage:
+    size: 1Gi

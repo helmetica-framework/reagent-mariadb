@@ -1,0 +1,119 @@
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: plan
+spec:
+  description: >-
+    Tests that plans can not be downgraded
+  bindings:
+    - name: instance
+      value: mariadb
+  steps:
+    - name: claim an instance and check its workload
+      use:
+        template: ../shared/claim.yaml
+        with:
+          bindings:
+            - name: instance
+              value: mariadb
+    - name: upgrade to standard-1
+      try:
+        - script:
+            content: |
+              chart=$(awk '/^name:/{print $2}' ../../../Chart.yaml)
+              major=$(awk '/^version:/{split($2, v, "."); print v[1]}' ../../../Chart.yaml)
+              id=$({ cat ../../../values.yaml; echo "$NAMESPACE"; } | sha256sum | cut -c1-8)
+              crd=$(kubectl get crd \
+                -o jsonpath="{.items[?(@.spec.group=='v$major-$id.$chart.helmetica-bundles.io')].metadata.name}")
+              [ -n "$crd" ] || { echo "no CRD yet"; exit 0; }
+              ns=$(kubectl -n "$NAMESPACE" get "$crd" "$INSTANCE" -o jsonpath='{.status.instanceNamespace}')
+              kind=$(kubectl get crd -o jsonpath="{.items[?(@.spec.group=='v$major-$id.$chart.helmetica-bundles.io')].spec.names.kind}")
+              version=$(awk '/^version:/{printf "%s", $2}' ../../../Chart.yaml)
+              printf '{"chart":"%s","major":"%s","id":"%s","crd":"%s","ns":"%s","kind":"%s","version":"%s"}\n' \
+                "$chart" "$major" "$id" "$crd" "$ns" "$kind" "$version"
+            env:
+              - name: INSTANCE
+                value: ($instance)
+            outputs:
+              - name: chart
+                value: (json_parse($stdout).chart)
+              - name: major
+                value: (json_parse($stdout).major)
+              - name: id
+                value: (json_parse($stdout).id)
+              - name: crd
+                value: (json_parse($stdout).crd)
+              - name: instanceNs
+                value: (json_parse($stdout).ns)
+              - name: kind
+                value: (json_parse($stdout).kind)
+              - name: version
+                value: (json_parse($stdout).version)
+        - apply:
+            resource:
+              apiVersion: (join('', ['v', $major, '-', $id, '.', $chart, '.helmetica-bundles.io/bundle']))
+              kind: ($kind)
+              metadata:
+                name: ($instance)
+              spec:
+                approval:
+                  strategy: Automatic
+                version: ($version)
+                values:
+                  service:
+                    plan: "standard-1"
+  catch:
+    # Chrysopoeia releases into its own namespace, so describe cannot find it by itself.
+    # Bindings from the try block are missing if it failed early, so look everything up again.
+    - script:
+        content: |
+          chart=$(awk '/^name:/{print $2}' ../../../Chart.yaml)
+          major=$(awk '/^version:/{split($2, v, "."); print v[1]}' ../../../Chart.yaml)
+          id=$({ cat ../../../values.yaml; echo "$NAMESPACE"; } | sha256sum | cut -c1-8)
+          crd=$(kubectl get crd \
+            -o jsonpath="{.items[?(@.spec.group=='v$major-$id.$chart.helmetica-bundles.io')].metadata.name}")
+          [ -n "$crd" ] || { echo "no CRD yet"; exit 0; }
+          ns=$(kubectl -n "$NAMESPACE" get "$crd" "$INSTANCE" -o jsonpath='{.status.instanceNamespace}')
+          printf '{"chart":"%s","major":"%s","id":"%s","crd":"%s","ns":"%s"}\n' \
+            "$chart" "$major" "$id" "$crd" "$ns"
+        env:
+          - name: INSTANCE
+            value: ($instance)
+        outputs:
+          - name: chart
+            value: (json_parse($stdout).chart)
+          - name: major
+            value: (json_parse($stdout).major)
+          - name: id
+            value: (json_parse($stdout).id)
+          - name: crd
+            value: (json_parse($stdout).crd)
+          - name: instanceNs
+            value: (json_parse($stdout).ns)
+    - script:
+        content: |
+          echo "kubectl -n $instanceNs get helmrelease "$INSTANCE" -o jsonpath='{.status}'"
+          kubectl -n $instanceNs get helmrelease "$INSTANCE" -o jsonpath='{.status}' | jq -r
+        env:
+          - name: INSTANCE
+            value: ($instance)
+          - name: instanceNs
+            value: ($instanceNs)
+    - script:
+        env:
+          - name: major
+            value: ($major)
+          - name: id
+            value: ($id)
+          - name: chart
+            value: ($chart)
+          - name: helmeticaNamespace
+            value: ($values.helmeticaNamespace)
+        content: |
+          name="v$major-$id.$chart"
+          echo "kubectl -n $helmeticaNamespace get claimdefinition $name -ojson"
+          kubectl -n $helmeticaNamespace get claimdefinition $name -ojson | jq -r
+    - get:
+        apiVersion: chrysopoeia.helmetica.io/v1
+        kind: ClaimRevision
+        format: json
