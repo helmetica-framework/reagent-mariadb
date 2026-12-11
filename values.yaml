@@ -41,6 +41,17 @@ network:
   # Allow access from all namespaces.
   allowAllNamespaces: false
 
+  # Collect billing relevant values from the claim.
+'#billing':
+  epxort: false
+billing:
+  # Whether the framework should bill this service
+  enabled: true
+  metadata:
+    plan: "cel: values.service.plan"
+  items:
+    storage: "cel: values.service.storage.size"
+
 # When this service's maintenance runs. The adept reads these off the instance.
 maintenance:
   # Which MaintenanceWindow this instance starts in. Empty takes the
