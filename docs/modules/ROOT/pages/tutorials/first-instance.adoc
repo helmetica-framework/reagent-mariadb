@@ -4,7 +4,7 @@ Create a claim in your namespace:
 
 [source,yaml]
 ----
-apiVersion: v0.mariadb.helmetica-bundles.io/bundle
+apiVersion: v0.vshnmariadb.helmetica-bundles.io/bundle
 kind: Mariadb
 metadata:
   name: db

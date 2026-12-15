@@ -1,6 +1,8 @@
 chart := `awk '/^name:/{print $2}' Chart.yaml`
 version := `awk '/^version:/{print $2}' Chart.yaml`
 major := `awk '/^version:/{split($2, v, "."); print v[1]}' Chart.yaml`
+# Prefixes the chart name in the API group, empty without the annotation
+vendor := `awk '$1 == "crd.bundle.helmetica.io/vendor:" {print $2}' Chart.yaml`
 
 REGISTRY := "oci://ghcr.io/helmetica-framework"
 # Holds the released azoth dependency while `just link` points it at a checkout
@@ -269,8 +271,8 @@ _setup_upstream_crds:
       namespace: {{ HELMETICA_NAMESPACE }}
     spec:
       crdNames:
-        kind: MariaDBOperatorCRD
-        plural: mariadboperatorcrds
+        kind: InfraMariaDBOperatorCRD
+        plural: inframariadboperatorcrds
       provides:
       - dependencyGroup:
           name: mariadb
@@ -292,8 +294,8 @@ _setup_upstream_crds:
       namespace: {{ HELMETICA_NAMESPACE }}
     spec:
       crdNames:
-        kind: MariaDBOperator
-        plural: mariadboperators
+        kind: InfraMariaDBOperator
+        plural: inframariadboperators
       manages:
       - dependencyGroup:
           name: mariadb
@@ -409,7 +411,7 @@ _setup_upstream_crds:
     # deploy empty mariadb crd and operator for the crds to be properly installed
     kubectl apply -f - <<EOF
     apiVersion: v26.mariadb-crds.helmetica-bundles.io/bundle
-    kind: MariaDBOperatorCRD
+    kind: InfraMariaDBOperatorCRD
     metadata:
       name: mariadb-crds
       namespace: {{ HELMETICA_NAMESPACE }}
@@ -423,13 +425,13 @@ _setup_upstream_crds:
       version: 26.6.0
     EOF
     kubectl -n {{ HELMETICA_NAMESPACE }} wait --for=jsonpath='{.status.releaseStatus}'=Ready \
-        "mariadboperatorcrd/mariadb-crds" --timeout 120s
+        "inframariadboperatorcrd/mariadb-crds" --timeout 120s
 
     kubectl -n {{ HELMETICA_NAMESPACE }} wait --for condition=Ready \
         "claimdefinition/v26.mariadb-operator" --timeout 120s
     kubectl apply -f - <<EOF
     apiVersion: v26.mariadb-operator.helmetica-bundles.io/bundle
-    kind: MariaDBOperator
+    kind: InfraMariaDBOperator
     metadata:
       name: mariadb-operator
       namespace: {{ HELMETICA_NAMESPACE }}
@@ -450,10 +452,10 @@ _setup_upstream_crds:
       version: 26.6.0
     EOF
     kubectl -n {{ HELMETICA_NAMESPACE }} wait --for=jsonpath='{.status.releaseStatus}'=Ready \
-        "mariadboperator/mariadb-operator" --timeout 120s
+        "inframariadboperator/mariadb-operator" --timeout 120s
 #    #This is only needed once we use spec.galera.agent.kubernetesAuth
 #    # Create clusterrolebinding to allow mariadb-operator to create clusterrolebindings
-#    namespace=$(kubectl -n {{ HELMETICA_NAMESPACE }} get claim -o jsonpath="{.items[?(@.kind=='MariaDBOperator')].status.instanceNamespace}")
+#    namespace=$(kubectl -n {{ HELMETICA_NAMESPACE }} get claim -o jsonpath="{.items[?(@.kind=='InfraMariaDBOperator')].status.instanceNamespace}")
 #    kubectl apply -f - <<EOF
 #    apiVersion: rbac.authorization.k8s.io/v1
 #    kind: ClusterRole
@@ -499,7 +501,7 @@ infuse namespace="default" id="": _setup_upstream_crds build
 
     suffix=""
     if [ -n "{{ id }}" ]; then suffix="-{{ id }}"; fi
-    group="v{{ major }}$suffix.{{ chart }}"
+    group="v{{ major }}$suffix.{{ vendor }}{{ chart }}"
 
     # best effort pluralization
     lower='{{ lowercase(chart) }}'
@@ -629,8 +631,8 @@ _remove_upstream_crds:
     read -r -p "Do you want to remove upstream crds? [y/N] " answer
     [[ "$answer" =~ ^[Yy]$ ]] || exit 0
     kubectl -n {{ HELMETICA_NAMESPACE }} delete \
-        "mariadboperator/mariadb-operator" \
-        "mariadboperatorcrds/mariadb-crds" \
+        "inframariadboperator/mariadb-operator" \
+        "inframariadboperatorcrds/mariadb-crds" \
         "claimdefinitions/v26.mariadb-cluster" \
         "claimdefinitions/v26.mariadb-operator" \
         "ocirepository/mariadb-cluster-v26" \
@@ -651,7 +653,7 @@ decant namespace="default" id="": && _remove_upstream_crds
 
     suffix=""
     if [ -n "{{ id }}" ]; then suffix="-{{ id }}"; fi
-    group="v{{ major }}$suffix.{{ chart }}"
+    group="v{{ major }}$suffix.{{ vendor }}{{ chart }}"
     crd=$(kubectl get crd -o jsonpath="{.items[?(@.spec.group=='$group.helmetica-bundles.io')].metadata.name}")
 
     # The instance goes first: chrysopoeia uninstalls the release behind it.
