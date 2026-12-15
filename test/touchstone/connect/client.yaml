@@ -16,7 +16,7 @@ spec:
           secret:
             secretName: ($secret)
             items:
-              - key: "CA.CRT"
+              - key: "ca.crt"
                 path: "ca.pem"
       containers:
         - name: client

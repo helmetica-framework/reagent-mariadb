@@ -80,6 +80,22 @@ renders alerting disabled:
       policyTypes:
         - Ingress
   5: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  6: |
     apiVersion: ampulla.helmetica.io/v1
     kind: BackupTemplate
     metadata:
@@ -118,7 +134,7 @@ renders alerting disabled:
               secretAccessKeySecretKeyRef: ${s3.secretKeyRef}
               tls:
                 enabled: ${s3.tls}
-  6: |
+  7: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -153,7 +169,7 @@ renders alerting disabled:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  7: |
+  8: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -220,7 +236,7 @@ renders alerting disabled:
               labels:
                 audience: service_operator
                 severity: info
-  8: |
+  9: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:
@@ -370,6 +386,22 @@ renders alerting with e-mail:
       policyTypes:
         - Ingress
   6: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  7: |
     apiVersion: ampulla.helmetica.io/v1
     kind: BackupTemplate
     metadata:
@@ -408,7 +440,7 @@ renders alerting with e-mail:
               secretAccessKeySecretKeyRef: ${s3.secretKeyRef}
               tls:
                 enabled: ${s3.tls}
-  7: |
+  8: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -443,7 +475,7 @@ renders alerting with e-mail:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  8: |
+  9: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -503,7 +535,7 @@ renders alerting with e-mail:
               labels:
                 service: backend
                 severity: warning
-  9: |
+  10: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:
@@ -662,6 +694,22 @@ renders in ha:
       policyTypes:
         - Ingress
   6: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  7: |
     apiVersion: ampulla.helmetica.io/v1
     kind: BackupTemplate
     metadata:
@@ -700,7 +748,7 @@ renders in ha:
               secretAccessKeySecretKeyRef: ${s3.secretKeyRef}
               tls:
                 enabled: ${s3.tls}
-  7: |
+  8: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -735,7 +783,7 @@ renders in ha:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  8: |
+  9: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -795,7 +843,7 @@ renders in ha:
               labels:
                 service: backend
                 severity: warning
-  9: |
+  10: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:
@@ -943,6 +991,22 @@ renders what it rendered last time:
       policyTypes:
         - Ingress
   6: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  7: |
     apiVersion: ampulla.helmetica.io/v1
     kind: BackupTemplate
     metadata:
@@ -981,7 +1045,7 @@ renders what it rendered last time:
               secretAccessKeySecretKeyRef: ${s3.secretKeyRef}
               tls:
                 enabled: ${s3.tls}
-  7: |
+  8: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -1016,7 +1080,7 @@ renders what it rendered last time:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  8: |
+  9: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -1076,7 +1140,7 @@ renders what it rendered last time:
               labels:
                 service: backend
                 severity: warning
-  9: |
+  10: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:
@@ -1224,6 +1288,22 @@ renders with a backup schedule and retention of its own:
       policyTypes:
         - Ingress
   6: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  7: |
     apiVersion: ampulla.helmetica.io/v1
     kind: BackupTemplate
     metadata:
@@ -1262,7 +1342,7 @@ renders with a backup schedule and retention of its own:
               secretAccessKeySecretKeyRef: ${s3.secretKeyRef}
               tls:
                 enabled: ${s3.tls}
-  7: |
+  8: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -1297,7 +1377,7 @@ renders with a backup schedule and retention of its own:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  8: |
+  9: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -1357,7 +1437,7 @@ renders with a backup schedule and retention of its own:
               labels:
                 service: backend
                 severity: warning
-  9: |
+  10: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:
@@ -1493,6 +1573,22 @@ renders without backups:
       policyTypes:
         - Ingress
   5: |
+    apiVersion: libra.helmetica.io/v1
+    kind: BillingData
+    metadata:
+      labels:
+        app.kubernetes.io/instance: instance
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mariadb
+        helm.sh/chart: mariadb-0.1.0
+      name: billing
+    spec:
+      items:
+        - name: storage
+          value: 1Gi
+      metadata:
+        plan: dev
+  6: |
     apiVersion: custos.helmetica.io/v1
     kind: CredentialConfig
     metadata:
@@ -1527,7 +1623,7 @@ renders without backups:
             kind: Secret
             name: mariadb-ca
             source: objectRef
-  6: |
+  7: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -1587,7 +1683,7 @@ renders without backups:
               labels:
                 service: backend
                 severity: warning
-  7: |
+  8: |
     apiVersion: adept.helmetica.io/v1
     kind: Definition
     metadata:

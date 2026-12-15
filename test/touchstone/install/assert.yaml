@@ -15,3 +15,11 @@ kind: Definition
 metadata:
   name: restart
   namespace: ($instanceNs)
+---
+# Only that the BillingData was successfully applied.
+# The writing to S3 should be tested in libra.
+apiVersion: libra.helmetica.io/v1
+kind: BillingData
+metadata:
+  name: billing
+  namespace: ($instanceNs)
