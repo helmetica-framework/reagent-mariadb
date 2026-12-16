@@ -54,6 +54,9 @@ billing:
 
 # When this service's maintenance runs. The adept reads these off the instance.
 maintenance:
+  '#enabled':
+    export: false
+  enabled: true
   # Which MaintenanceWindow this instance starts in. Empty takes the
   # operator's default window.
   window: ""
