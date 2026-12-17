@@ -2,6 +2,9 @@ apiVersion: v2
 name: mariadb
 type: application
 version: 0.1.1
+annotations:
+  # Prefixes the chart name in the API group: v<major>.<vendor><chart name>
+  crd.bundle.helmetica.io/vendor: vshn
 dependencies:
 - alias: vshnmariadb
   name: vshnmariadb

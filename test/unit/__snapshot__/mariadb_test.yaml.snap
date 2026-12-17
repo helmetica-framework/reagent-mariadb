@@ -43,7 +43,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -56,7 +56,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -69,7 +69,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       mode: BucketOnly
@@ -81,7 +81,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -100,7 +100,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -116,7 +116,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       policyName: instance
@@ -155,7 +155,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -190,7 +190,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -257,7 +257,7 @@ renders alerting disabled:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
@@ -320,7 +320,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -333,7 +333,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -346,7 +346,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       mode: BucketOnly
@@ -358,7 +358,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: email-alerting
     spec:
       receivers:
@@ -400,7 +400,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -419,7 +419,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -435,7 +435,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       policyName: instance
@@ -474,7 +474,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -509,7 +509,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -569,7 +569,7 @@ renders alerting with e-mail:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
@@ -643,7 +643,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -656,7 +656,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -669,7 +669,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       mode: BucketOnly
@@ -681,7 +681,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: email-alerting
     spec:
       receivers:
@@ -721,7 +721,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -740,7 +740,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -756,7 +756,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       policyName: instance
@@ -795,7 +795,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -830,7 +830,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -890,7 +890,7 @@ renders in ha:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
@@ -953,7 +953,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -966,7 +966,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -979,7 +979,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       mode: BucketOnly
@@ -991,7 +991,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: email-alerting
     spec:
       receivers:
@@ -1031,7 +1031,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -1050,7 +1050,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -1066,7 +1066,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       policyName: instance
@@ -1105,7 +1105,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -1140,7 +1140,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1200,7 +1200,7 @@ renders what it rendered last time:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
@@ -1263,7 +1263,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -1276,7 +1276,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -1289,7 +1289,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       mode: BucketOnly
@@ -1301,7 +1301,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: email-alerting
     spec:
       receivers:
@@ -1341,7 +1341,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -1360,7 +1360,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -1376,7 +1376,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance
     spec:
       policyName: instance
@@ -1415,7 +1415,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -1450,7 +1450,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1510,7 +1510,7 @@ renders with a backup schedule and retention of its own:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
@@ -1573,7 +1573,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: networkconfig
     spec:
       allowAllNamespaces: false
@@ -1586,7 +1586,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: default
     spec:
       suspend: false
@@ -1599,7 +1599,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: email-alerting
     spec:
       receivers:
@@ -1639,7 +1639,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: allow-monitoring
     spec:
       ingress:
@@ -1658,7 +1658,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: billing
     spec:
       items:
@@ -1674,7 +1674,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: credentials
     spec:
       credentials:
@@ -1709,7 +1709,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: instance-mariadb
       namespace: instance-ns
     spec:
@@ -1769,7 +1769,7 @@ renders without backups:
         app.kubernetes.io/instance: instance
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: mariadb
-        helm.sh/chart: mariadb-0.1.0
+        helm.sh/chart: mariadb-0.1.1
       name: restart
     spec:
       description: Restart the application
