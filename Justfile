@@ -1,6 +1,8 @@
 chart := `awk '/^name:/{print $2}' Chart.yaml`
 version := `awk '/^version:/{print $2}' Chart.yaml`
 major := `awk '/^version:/{split($2, v, "."); print v[1]}' Chart.yaml`
+# Prefixes the chart name in the API group, empty without the annotation
+vendor := `awk '$1 == "crd.bundle.helmetica.io/vendor:" {print $2}' Chart.yaml`
 
 REGISTRY := "oci://ghcr.io/helmetica-framework"
 # Holds the released azoth dependency while `just link` points it at a checkout
@@ -499,8 +501,7 @@ infuse namespace="default" id="": _setup_upstream_crds build
 
     suffix=""
     if [ -n "{{ id }}" ]; then suffix="-{{ id }}"; fi
-    # VSHN-managed reagents prefix the chart name: v0.vshnredis, kind Redis.
-    group="v{{ major }}$suffix.vshn{{ chart }}"
+    group="v{{ major }}$suffix.{{ vendor }}{{ chart }}"
 
     # best effort pluralization
     lower='{{ lowercase(chart) }}'
@@ -652,8 +653,7 @@ decant namespace="default" id="": && _remove_upstream_crds
 
     suffix=""
     if [ -n "{{ id }}" ]; then suffix="-{{ id }}"; fi
-    # VSHN-managed reagents prefix the chart name: v0.vshnredis, kind Redis.
-    group="v{{ major }}$suffix.vshn{{ chart }}"
+    group="v{{ major }}$suffix.{{ vendor }}{{ chart }}"
     crd=$(kubectl get crd -o jsonpath="{.items[?(@.spec.group=='$group.helmetica-bundles.io')].metadata.name}")
 
     # The instance goes first: chrysopoeia uninstalls the release behind it.
