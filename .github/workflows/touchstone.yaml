@@ -14,4 +14,4 @@ jobs:
 
       # Ignites athanor, runs `just touchstone` against it and dumps the
       # cluster state if it fails.
-      - uses: helmetica-framework/athanor/.github/actions/touchstone@main
+      - uses: helmetica-framework/athanor/.github/actions/touchstone@aa2978e19d9fe6f2f571dc6bc9bb84e4bdf669c9 # main
